@@ -22,14 +22,20 @@ from simulation.event_generator import (
 from simulation.config import EVENT_INTERVAL
 
 
+
 app = FastAPI(title="TRUSTCASCADE")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://trustcascade.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 
 # Simulation state
