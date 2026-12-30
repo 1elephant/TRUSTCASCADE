@@ -38,6 +38,12 @@ function EcosystemExplorer() {
     const [nodes, setNodes] = useState([]);
     const [edges, setEdges] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [reactFlowInstance, setReactFlowInstance] = useState(null);
+    useEffect(() => {
+        if (reactFlowInstance && nodes.length > 0) {
+            reactFlowInstance.fitView({ padding: 0.2 });
+        }
+    }, [nodes, reactFlowInstance]);
 
  
     useEffect(() => {
@@ -71,7 +77,7 @@ function EcosystemExplorer() {
             id: system.system_id,
             type: 'systemNode',
             position: {
-                x: departmentIndex * 330,
+                x: departmentIndex * 250,
                 y: row * 145
             },
             data: {
@@ -169,6 +175,7 @@ function EcosystemExplorer() {
             fitViewOptions={{ padding: 0.2 }}
             minZoom={0.2}
             maxZoom={1.8}
+            onInit={setReactFlowInstance}
           >
             <Background color="#574532" gap={25} />
             <Controls />

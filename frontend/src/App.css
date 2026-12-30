@@ -610,7 +610,7 @@ body {
   background: rgba(23, 19, 15, 0.72);
   border: 1px solid var(--border);
   border-radius: 10px;
-  overflow: hidden;
+  overflow:hidden;
 }
 
 .graph-container .react-flow {

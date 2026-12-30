@@ -1,13 +1,33 @@
 
 import React from 'react';
 
-function EventCard({ event }) {
+function EventCard({ event, selected, onClick }) {
   const trust = event.trust_result || {};
   const status = trust.trust_status || 'PROCESSING';
   const suspicious = status === 'SUSPICIOUS';
 
   return (
-    <div className="event-card">
+    <div
+      className="event-card"
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      style={{
+        cursor: 'pointer',
+        border: selected
+          ? '1px solid #C49A62'
+          : '1px solid transparent',
+        background: selected
+          ? 'rgba(167, 122, 67, 0.12)'
+          : undefined
+      }}
+    >
       <div className={`event-indicator ${suspicious ? 'danger' : 'normal'}`} />
 
       <div className="event-content">
@@ -33,5 +53,6 @@ function EventCard({ event }) {
 }
 
 export default EventCard;
+
 
 
