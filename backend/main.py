@@ -25,6 +25,7 @@ from simulation.config import EVENT_INTERVAL
 
 app = FastAPI(title="TRUSTCASCADE")
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
