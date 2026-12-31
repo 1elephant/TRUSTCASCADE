@@ -65,6 +65,49 @@ async def startup():
     trusted_data = initialize_trusted_data()
     trusted_hashes = create_trusted_hashes(trusted_data)
 
+@app.post("/ecosystem/reset")
+async def reset_ecosystem():
+    global systems, dependencies
+    global events, ground_truth
+    global trusted_hashes, scc_information
+    global simulation_task, simulation_running
+
+    # Stop any running simulation
+    simulation_running = False
+
+    if simulation_task:
+        simulation_task.cancel()
+
+        try:
+            await simulation_task
+        except asyncio.CancelledError:
+            pass
+
+        simulation_task = None
+
+    # Generate a fresh ecosystem
+    systems, dependencies = initialize_ecosystem()
+
+    # Recalculate SCC information for the new graph
+    scc_information = calculate_scc_scores(
+        systems,
+        dependencies
+    )
+
+    # Clear previous simulation records
+    events.clear()
+    ground_truth.clear()
+
+    # Reinitialise trusted data and hashes
+    trusted_data = initialize_trusted_data()
+    trusted_hashes = create_trusted_hashes(trusted_data)
+
+    return {
+        "message": "Ecosystem reset successfully",
+        "total_systems": len(systems),
+        "total_dependencies": len(dependencies),
+        "total_events": len(events)
+    }
 
 async def run_simulation():
     global simulation_running

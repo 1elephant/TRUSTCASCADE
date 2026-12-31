@@ -1,4 +1,5 @@
-const API_BASE_URL = "https://trustcascade.onrender.com";
+// const API_BASE_URL = "https://trustcascade.onrender.com";
+const API_BASE_URL = "http://127.0.0.1:8000";
 
 export async function fetchSystems() {
   const response = await fetch(`${API_BASE_URL}/systems`);
@@ -73,6 +74,17 @@ export async function updateSystemParameters(systemId, parameters) {
   if (!response.ok) {
     const error = await response.json();
     throw new Error(error.detail || "Failed to update system parameters");
+  }
+
+  return response.json();
+}
+export async function resetEcosystem() {
+  const response = await fetch(`${API_BASE_URL}/ecosystem/reset`, {
+    method: "POST"
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to reset ecosystem");
   }
 
   return response.json();

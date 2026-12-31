@@ -1,10 +1,10 @@
-
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Topbar from '../components/topbar';
 import EventCard from '../components/eventcard';
 import { fetchEvents } from '../api';
 
 function ThreatIntelligence() {
+  const analysisRef = useRef(null);
   const [events, setEvents] = useState([]);
   const [selectedEventId, setSelectedEventId] = useState(null);
 
@@ -31,6 +31,14 @@ function ThreatIntelligence() {
       clearInterval(interval);
     };
   }, []);
+  useEffect(() => {
+    if (selectedEventId && analysisRef.current) {
+      analysisRef.current.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  }, [selectedEventId]);
 
   const suspicious = events.filter(
     event => event.trust_result?.trust_status === 'SUSPICIOUS'
@@ -158,11 +166,15 @@ function ThreatIntelligence() {
         </div>
       </section>
 
-      {selectedEvent && (
-        <section
-          className="dashboard-section"
-          style={{ marginTop: '28px' }}
-        >
+        {selectedEvent && (
+          <section
+            ref={analysisRef}
+            className="dashboard-section"
+            style={{
+              marginTop: '28px',
+              scrollMarginTop: '30px'
+            }}
+          >
           <div className="section-heading">
             <div>
               <p className="section-eyebrow">EVENT INVESTIGATION</p>
